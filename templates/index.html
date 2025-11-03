@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facial Recognition App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Facial Recognition System</h1>
+
+        <div class="tabs">
+            <button class="tab-button active" onclick="showTab('enroll')">Enroll Face</button>
+            <button class="tab-button" onclick="showTab('recognize')">Recognize Face</button>
+            <button class="tab-button" onclick="showTab('live')">Live Recognition</button>
+            <button class="tab-button" onclick="showTab('manage')">Manage Faces</button>
+        </div>
+
+        <!-- Enroll Tab -->
+        <div id="enroll" class="tab-content active">
+            <h2>Enroll New Face</h2>
+            <form id="enrollForm">
+                <div class="form-group">
+                    <label for="enrollName">Name:</label>
+                    <input type="text" id="enrollName" required>
+                </div>
+                <div class="form-group">
+                    <label for="enrollImage">Upload Photo:</label>
+                    <input type="file" id="enrollImage" accept="image/*" required>
+                </div>
+                <div class="preview-container">
+                    <img id="enrollPreview" class="image-preview" style="display:none;">
+                </div>
+                <button type="submit" class="btn btn-primary">Enroll Face</button>
+            </form>
+            <div id="enrollResult" class="result"></div>
+        </div>
+
+        <!-- Recognize Tab -->
+        <div id="recognize" class="tab-content">
+            <h2>Recognize Face</h2>
+            <form id="recognizeForm">
+                <div class="form-group">
+                    <label for="recognizeImage">Upload Photo:</label>
+                    <input type="file" id="recognizeImage" accept="image/*" required>
+                </div>
+                <div class="preview-container">
+                    <img id="recognizePreview" class="image-preview" style="display:none;">
+                </div>
+                <button type="submit" class="btn btn-primary">Recognize Face</button>
+            </form>
+            <div id="recognizeResult" class="result"></div>
+        </div>
+
+        <!-- Live Recognition Tab -->
+        <div id="live" class="tab-content">
+            <h2>Live Face Recognition</h2>
+            <div class="form-group">
+                <label>Select Camera:</label>
+                <div class="button-group">
+                    <button id="camBtn0" class="btn btn-secondary btn-selected" onclick="selectCamera(0)">Camera 0 (1280x720)</button>
+                    <button id="camBtn1" class="btn btn-secondary" onclick="selectCamera(1)">Camera 1 (640x480)</button>
+                    <button id="camBtn2" class="btn btn-secondary" onclick="selectCamera(2)">Camera 2 (640x480)</button>
+                </div>
+                <div id="cameraStatus" style="margin-top: 10px; color: #666; font-weight: 600;">
+                    Current: Camera 0
+                </div>
+            </div>
+            <div class="video-container">
+                <img id="videoFeed" src="" style="display:none;" alt="Video feed">
+                <div id="videoPlaceholder" class="video-placeholder">
+                    Select a camera and click "Start Camera" to begin live recognition
+                </div>
+            </div>
+            <div class="button-group">
+                <button id="startCamera" class="btn btn-primary" onclick="startCamera()">Start Camera</button>
+                <button id="stopCamera" class="btn btn-secondary" onclick="stopCamera()" style="display:none;">Stop Camera</button>
+            </div>
+            <div id="liveResult" class="result"></div>
+
+            <div style="margin-top: 20px; padding: 15px; background: #f0f8ff; border-radius: 8px; border: 2px solid #4a90e2;">
+                <h3 style="margin-top: 0; color: #4a90e2;">💡 Pro Tip: Improve Recognition</h3>
+                <p style="margin-bottom: 10px;">If recognition is inconsistent, enroll multiple photos of yourself from different:</p>
+                <ul style="margin-left: 20px;">
+                    <li>Angles (front, slight left, slight right)</li>
+                    <li>Expressions (neutral, smiling)</li>
+                    <li>Lighting conditions</li>
+                </ul>
+                <p style="margin-bottom: 0;"><strong>Go back to "Enroll Face" tab and add 2-3 more photos with the same name!</strong></p>
+            </div>
+        </div>
+
+        <!-- Manage Tab -->
+        <div id="manage" class="tab-content">
+            <h2>Manage Enrolled Faces</h2>
+            <button class="btn btn-secondary" onclick="loadFaces()">Refresh List</button>
+            <div id="facesList" class="faces-list">
+                <p>Click "Refresh List" to load enrolled faces</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
